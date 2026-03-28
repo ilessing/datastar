@@ -1,46 +1,54 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Datastar - Most Basic</title>
 <script type="module" src="https://cdn.jsdelivr.net/gh/starfederation/datastar@1.0.0-RC.7/bundles/datastar.js"></script>
-
+<link rel="stylesheet" href="../styles.css">
 </head>
 
-<body>
-<h1>Datastar - Most Basic</h1>
-<p> first off in this HTML page's &lt;head&gt; element we load the Datastar Javascript library:
+<body class="docs-page">
+<main class="page-shell">
+    <header class="docs-header">
+        <div>
+            <p class="eyebrow">Datastar Demo</p>
+            <h1>Most Basic Example</h1>
+        </div>
+        <a class="button" href="../index.html">Back to Docs Home</a>
+    </header>
 
-<pre> &lt;script type="module" src="https://cdn.jsdelivr.net/gh/starfederation/datastar@1.0.0-RC.7/bundles/datastar.js"&gt;&lt;/script&gt;
-</pre>
+    <section class="content-card content-grid">
+        <p class="lead">This page shows the smallest Datastar flow: load the library, click a button, then fetch and swap in more HTML.</p>
 
-</p>
+        <div class="callout">
+            <p>First, load the Datastar JavaScript library in the page&rsquo;s <code>&lt;head&gt;</code>:</p>
+            <pre>&lt;script type="module" src="https://cdn.jsdelivr.net/gh/starfederation/datastar@1.0.0-RC.7/bundles/datastar.js"&gt;&lt;/script&gt;</pre>
+        </div>
 
-<p> Next we create a button for the user to click.  This button has a data-attribute like this:
+        <div class="callout">
+            <p>Next, create a button with a Datastar click handler:</p>
+            <pre>data-on:click="@get('./puppies.html')"</pre>
+        </div>
 
-    <pre>data-on:click="@get('/puppies.html')"</pre>
-</p>
+        <div class="callout">
+            <p>Finally, add an empty target where the fetched HTML can be swapped in:</p>
+            <div class="callout" id="puppies">
 
-<button data-on:click="@get('./puppies.html')">
-    Gimme Puppies
-</button>
-
-<p> Next we have to have a place in our HTML that the puppies can be placed into.</p>
-<p>An empty &lt;div&gt; will do.  Like this:</p>
-<p><pre>
-&lt;div id="puppies"&gt;&lt;/div&gt;
-</pre>
-</p>
-
-
-<div id="puppies"></div>
+            <pre>&lt;div id="puppies"&gt;&lt;/div&gt;</pre>
+        </div>
+        </div>
 
 
+        <div class="action-row">
+            <button data-on:click="@get('./puppies.html')">
+                Gimme Puppies
+            </button>
+        </div>
 
-
-
+    </section>
+</main>
 </body>
 
 </html>
